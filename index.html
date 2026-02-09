@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>CASINO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#1a237e,#0d1333);
+  color:#fff;
+  font-family:Arial,sans-serif;
+}
+
+.header{
+  display:flex;
+  align-items:center;
+  padding:16px;
+}
+
+.balance{
+  margin-left:auto;
+  padding:12px 24px;
+  background:#1e88e5;
+  border-radius:24px;
+  font-size:22px;
+}
+
+.menu{
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.menu button{
+  height:22vh;
+  font-size:72px;
+  border:none;
+  border-radius:32px;
+  background:linear-gradient(180deg,#1c2d66,#141d44);
+  color:#fff;
+}
+
+iframe{
+  width:100%;
+  height:calc(100vh - 80px);
+  border:none;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <button onclick="showMenu()">в меню 🎰</button>
+  <div class="balance">
+    💰 <span id="balance">0.00</span>
+  </div>
+</div>
+
+<div class="menu" id="menu">
+  <button onclick="openGame('boom')">BOOM</button>
+  <button onclick="openGame('dice')">DICE</button>
+</div>
+
+<iframe id="boomFrame" src="boom.html"></iframe>
+<iframe id="diceFrame" src="dice.html"></iframe>
+
+<script>
+function updateBalance(){
+  document.getElementById('balance').innerText =
+    (Number(localStorage.getItem('balance'))||1000).toFixed(2);
+}
+setInterval(updateBalance,300);
+
+function openGame(g){
+  menu.style.display='none';
+  boomFrame.style.display='none';
+  diceFrame.style.display='none';
+  if(g==='boom') boomFrame.style.display='block';
+  if(g==='dice') diceFrame.style.display='block';
+}
+
+function showMenu(){
+  menu.style.display='flex';
+  boomFrame.style.display='none';
+  diceFrame.style.display='none';
+}
+
+updateBalance();
+</script>
+
+</body>
+</html>
